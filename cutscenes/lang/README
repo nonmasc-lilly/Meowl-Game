@@ -1,0 +1,78 @@
+VERSION OPCODE  MNEMONIC        $0      $1      $2      DESCRIPTION
+00      00      IMPORT          U32     U32             @$1 is a null terminated string describing a file to import a sprite with the index $0.
+00      01      EXTERN          U32                     Acknowledges a function.
+00      02      CHOICE_BEGIN                            Begin a choice creation.
+00      03      CHOICE          U32     U32             @$1 by a null terminated string which is used as text for a choice, if chosen the program executes @$0.
+00      04      CHOICE_END                              Execute the current choice.
+00      05      GOTO            U32                     Execute @$0.
+00      06      EXECUTE         U32     U32             Executes the function $0 and if true is returned (nonzero) executes @$1.
+00      07      ACTOR           U32     U32             @$1 is a null terminated string to designate a new actor with index $0.
+00      08      SPEAK           U32     U32             @$1 is a null terminated string which is to be spoken by $0.
+00      09      SPRITE          U32     U32             Sets actor $0's sprite to $1.
+00      0A      MOVE            U32     F32     F32     Sets actor $0's position to ($1, $2).
+00      0B      EXIT                                    Halts cutscene.
+00      FE      VERSION         U8                      If the version supplied is not equal to or lesser to the current version, err.
+
+
+--- Full syntax
+
+        <import>                ::= "import" <string> "as" "%" <string>
+        <extern>                ::= "extern" <int> "as" "$" <string>
+        <choice>                ::= "choice" {<string> "=>" <string>} "end"
+        <goto>                  ::= "=>" <string>
+        <execute>               ::= "$" <string> ["=>" <string>]
+        <actor>                 ::= "actor" <string> ["as" <string>]
+        <speak>                 ::= <string> <string>
+        <sprite>                ::= <string> "%" <string>
+        <move>                  ::= <string> "(" <float> "," <float> ")"
+        <exit>                  ::= "exit"
+        <version>               ::= "version" <int>
+        <label>                 ::= <string> ":"
+
+        <string>        ::= *($41-$5A | $61-7A | "_") | $22 *($20-$21 | $23-7E) $22
+        <float>         ::= *$30-$39 "." *$30-$39
+        <int>           ::= *30-$39
+
+--- Example
+
+        version 0
+
+        import "@" as %mowl
+        actor "Meowl" as meowl
+
+        meowl %mowl
+        meowl (0, 0)
+
+        meowl "HELLO!!"
+        choice
+                "I WUV YOU" => happy
+                "I HATE YOU" => sad
+        end
+
+        happy:
+                meowl "WOAW (based)"
+                exit
+        sad:
+                meowl "Mow (the e is silent)."
+                exit
+
+--- Lexical tokens
+
+        import
+        extern
+        choice
+        as
+        end
+        actor
+        exit
+        version
+        $
+        =
+        >
+        %
+        (
+        )
+        ,
+        <string>
+        <float>
+        <int>

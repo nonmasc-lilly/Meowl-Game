@@ -1,0 +1,63 @@
+Meowl game comes in parts
+
+        1. Cutscenes
+
+                Visual novel esque sections which require the following features:
+                - actors associated with a sprite, (x,y) coords a name
+                - text display associated with an actor
+                - extern boolean function call checks
+                - choice checks
+
+                Cutscenes are programmed with the following functions:
+
+                        import happy "./meowl_happy.ppm"
+                        import sad "./meowl_sad.ppm"
+                        extern "meowl_low"
+
+                        actor meowl
+                        !meowl "Hello World!"
+                        choice
+                                "Hello!" => good
+                                "fuck off" => bad
+                        end
+
+                        :good
+                                $meowl_low => bad
+                                !meowl "Yay!"
+                                %meowl happy
+                                exit
+
+                        :bad
+                                !meowl "Aw..."
+                                %meowl sad
+                                exit
+
+
+                        VERSION OPCODE  MNEMONIC        $0      $1      $2      DESCRIPTION
+                        00      00      IMPORT          U32                     Followed by a null terminated string describing a file to import a sprite
+                        00                                                      with the index $0.
+                        00      01      EXTERN          U32                     Followed by a null terminated string describing a function to import with
+                        00                                                      the index $0.
+                        00      02      CHOICE_BEGIN                            Begin a choice creation.
+                        00      03      CHOICE          U32                     Followed by a null terminated string which is used as text for a choice,
+                        00                                                      if chosen the program executes @$0.
+                        00      04      CHOICE_END                              Execute the current choice.
+                        00      05      GOTO            U32                     Execute @$0.
+                        00      06      EXECUTE         U32     U32             Executes the function $0 and if true is returned (nonzero) executes @$1.
+                        00      07      ACTOR           U32                     Followed by a null terminated string to designate a new actor with index $0.
+                        00      08      SPEAK           U32                     Followed by a null terminated string which is to be spoken by $0.
+                        00      09      SPRITE          U32     U32             Sets actor $0's sprite to $1.
+                        00      0A      MOVE            U32     F32     F32     Sets actor $0's position to ($1, $2).
+                        00      0B      EXIT                                    Halts cutscene.
+                        00      FE      VERSION         U8                      If the version supplied is not equal to or lesser to the current version, err.
+
+                Note that indices are not sparse and therefore should be created with minimum to no wasted index.
+
+
+        2. Dungeon Crawl
+
+                Rogue-esque dungeon crawling segments in which combat encounters and loot scrimages are made.
+
+        3. Combat
+
+                Turn based action-economy combat.

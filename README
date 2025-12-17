@@ -1,0 +1,14 @@
+        ---   Meowl Game   ---
+                Lilly H. St Claire
+
+Meowl game is a game about meowl, who couldve guessed. Currently in development what is contained within these files is the entirety of Meowl resources.
+
+(after makefile is run)
+        - cutscenes                     A folder for cutscene programming
+                /test/test              A cutscene VM frontend
+                /build/cutscenes.o      A cutscene VM backend
+                /src/*                  Source for cutscene VM
+                /lang                   A programming language for cutscene development
+                        /build/ctc      A cutscene compiler
+                        /src            Source for cutscene compiler
+                        /test/test.ct   An example cutscene

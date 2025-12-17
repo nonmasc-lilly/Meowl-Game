@@ -1,0 +1,19 @@
+version 0
+
+import "@" as %meowl
+actor "Meowl" as meowl
+meowl %meowl
+meowl (0, 0)
+
+meowl "HELLO!!"
+choice
+        "I WUV YOU" => happy
+        "I HATE YOU" => sad
+end
+
+happy:
+        meowl "WOAW (based)."
+        exit
+sad:
+        meowl "Mow (the e is silent)."
+        exit
